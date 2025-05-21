@@ -1,0 +1,8 @@
+- name: Linear Investigation
+  safe_name: linear-investigation
+  series:
+      - name: "Golden Idol"
+- name: Immersive Investigation
+  safe_name: immersive-investigation
+- name: Mystery Narrative
+  safe_name: mystery-narrative

@@ -1,3 +1,7 @@
+- name: General
+  safe_name: general
+  link: /general
+  has_children: true
 - name: Game Development
   safe_name: game-development
   link: /game-development

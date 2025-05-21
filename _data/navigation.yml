@@ -19,6 +19,8 @@
 - name: Tools
   link: /pages/tools
   has_children: false
+- name: Mystery Trove
+  link: /pages/trove
 - name: Blog
   link: /blog/index
 - name: About Me

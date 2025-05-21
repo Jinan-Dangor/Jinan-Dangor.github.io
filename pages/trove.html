@@ -1,0 +1,99 @@
+---
+---
+
+<!DOCTYPE html>
+<!--
+Template Name: Jeren
+Author: <a href="https://www.os-templates.com/">OS Templates</a>
+Author URI: https://www.os-templates.com/
+Licence: Free to use under our free template licence terms
+Licence URI: https://www.os-templates.com/template-terms
+-->
+<html lang="">
+    <!-- To declare your language - read more here: https://www.w3.org/International/questions/qa-html-language-declarations -->
+    <head>
+        <title>Mystery Trove</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <link href="/assets/css/layout.css" rel="stylesheet" type="text/css" media="all" />
+    </head>
+    <body id="top">
+        <!-- ################################################################################################ -->
+        <!-- ################################################################################################ -->
+        <!-- ################################################################################################ -->
+        {% include nav_bar.html %}
+        <!-- ################################################################################################ -->
+        <!-- ################################################################################################ -->
+        <!-- ################################################################################################ -->
+        <div class="bgded overlay" style="background-image: url('/assets/images/backgrounds/banner_background.png')">
+            <div id="breadcrumb" class="hoc clear"></div>
+        </div>
+        <!-- ################################################################################################ -->
+        <!-- ################################################################################################ -->
+        <!-- ################################################################################################ -->
+        <div class="wrapper row3">
+            <main class="hoc container clear">
+                <!-- main body -->
+                <!-- ################################################################################################ -->
+                <div class="sectiontitle">
+                    <h3 class="heading">Mystery Trove</h3>
+                    <p></p>
+                </div>
+                {% for category in site.data.trove_categories %}
+                <div class="trove-category">
+                    <h2>{{ category.name }}</h2>
+                    {% for series in category.series %}
+                    <div class="trove-series">
+                        <h3>{{ series.name }}</h3>
+                        {% assign series_entries = site.posts | where: "series", series.name | where: "parent", nil %} {% for post in series_entries %}
+                        <div class="trove-entry">
+                            <p>{{ post.title }} ({{ post.year }})</p>
+                            <p>{{ post.developer }}, {{ post.publisher }}</p>
+                            {% assign DLC = site.posts | where: "parent", post.title %} {% if DLC.size > 0 %}
+                            <h4>DLC for {{ post.title }}</h4>
+                            {% for dlc_post in DLC %}
+                            <div class="trove-DLC">
+                                <p>{{ dlc_post.title }} ({{ dlc_post.year }})</p>
+                                <p>{{ dlc_post.developer }}, {{ dlc_post.publisher }}</p>
+                            </div>
+                            {% endfor %} {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %} {% assign non_series_entries = site.posts | where: "category", category.safe_name | where: "series", nil | where: "parent", nil %} {% for post in non_series_entries %}
+                    <div class="trove-entry">
+                        <p>{{ post.series }}</p>
+                        <p>{{ post.title }} ({{ post.year }})</p>
+                        <p>{{ post.developer }}, {{ post.publisher }}</p>
+                        {% assign DLC = site.posts | where: "parent", post.title %} {% if DLC.size > 0 %}
+                        <h4>DLC for {{ post.title }}</h4>
+                        {% for dlc_post in DLC %}
+                        <div class="trove-DLC">
+                            <p>{{ dlc_post.title }} ({{ dlc_post.year }})</p>
+                            <p>{{ dlc_post.developer }}, {{ dlc_post.publisher }}</p>
+                        </div>
+                        {% endfor %} {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+                <!-- ################################################################################################ -->
+                <!-- / main body -->
+                <div class="clear"></div>
+            </main>
+        </div>
+        <!-- ################################################################################################ -->
+        <!-- ################################################################################################ -->
+        <!-- ################################################################################################ -->
+        {% include footer.html %}
+        <!-- ################################################################################################ -->
+        <!-- ################################################################################################ -->
+        <!-- ################################################################################################ -->
+        <a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a>
+        <!-- JAVASCRIPTS -->
+        <script src="/assets/js/jquery.min.js"></script>
+        <script src="/assets/js/jquery.backtotop.js"></script>
+        <script src="/assets/js/jquery.mobilemenu.js"></script>
+        <script src="/assets/js/jquery.flexslider-min.js"></script>
+    </body>
+</html>
