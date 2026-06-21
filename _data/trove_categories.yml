@@ -1,8 +1,11 @@
 - name: Linear Investigation
   safe_name: linear-investigation
+  description: "Discover clues which you can use to solve a case, then demonstrate you found the solution."
   series:
       - name: "Golden Idol"
 - name: Immersive Investigation
   safe_name: immersive-investigation
+  description: "Learning about the world allows you to progress or manipulate it to your advantage. Emphasis on problems over puzzles."
 - name: Mystery Narrative
   safe_name: mystery-narrative
+  description: "While the game's aesthetic may involve investigating, the player is not challenged to actually solve the mystery themselves."

@@ -42,6 +42,7 @@ Licence URI: https://www.os-templates.com/template-terms
                 {% for category in site.data.trove_categories %}
                 <div class="trove-category">
                     <h2>{{ category.name }}</h2>
+                    <p>{{ category.description }}</p>
                     {% for series in category.series %}
                     <div class="trove-series">
                         <h3>{{ series.name }}</h3>

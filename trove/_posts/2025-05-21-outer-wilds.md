@@ -1,6 +1,7 @@
 ---
 hidden: true
 category: immersive-investigation
+score: 10
 title: "Outer Wilds"
 year: 2019
 developer: "Mobius Digital"

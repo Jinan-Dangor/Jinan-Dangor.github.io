@@ -2,6 +2,7 @@
 hidden: true
 category: immersive-investigation
 parent: "Outer Wilds"
+score: 9
 title: "Echoes of the Eye"
 year: 2021
 developer: "Mobius Digital"

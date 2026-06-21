@@ -2,6 +2,7 @@
 hidden: true
 category: linear-investigation
 series: "Golden Idol"
+score: 9
 title: "Rise of the Golden Idol"
 year: 2024
 developer: "Color Gray Games"

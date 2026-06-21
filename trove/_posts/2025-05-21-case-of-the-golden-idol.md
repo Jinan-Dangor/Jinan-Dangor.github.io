@@ -2,6 +2,7 @@
 hidden: true
 category: linear-investigation
 series: "Golden Idol"
+score: 9
 title: "Case of the Golden Idol"
 year: 2022
 developer: "Color Gray Games"
